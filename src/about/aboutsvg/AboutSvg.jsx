@@ -1,4 +1,4 @@
-import photo from "../../assets/gambar2.jpg";
+import photo from "../../assets/Gambar24.png";
 export const AboutSvg = () => {
   return (
     <div className="svg-photo-container">
