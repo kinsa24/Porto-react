@@ -12,20 +12,27 @@ export const WorkExperience = () => {
   const experiences = [
     {
       id: 1,
-      role: "Frelance Developer",
+      role: "Full Stack Web Developer",
+      company: "Department of Informatics and Computer Engineering, Makassar State University.",
+      period: "July – December 2026",
+      description: "Designed and developed a web-based Laboratory Management Information System (SIM Lab) from scratch, featuring laboratory inventory management, equipment borrowing and returns, stock monitoring, and reporting. Implemented frontend interfaces, backend logic, and database integration using Laravel, Vue.js, and MySQL.",
+    },
+    {
+      id: 2,
+      role: "Freelance Web Developer",
       company: "Self-Employed",
       period: "2024 - Present",
       description: "Developed web applications and features, including UI implementation, backend logic, and database management, tailored to client needs.",
     },
     {
-      id: 2,
-      role: "Full Stack Developer",
+      id: 3,
+      role: "Full Stack Web Developer",
       company: "PT. Prima Inti Teknolindo",
       period: "2025 - 2026",
       description: "Designed and implemented an employee attendance and personnel data management system using Laravel, ensuring a well-structured and scalable application.",
     },
     {
-      id: 3,
+      id: 4,
       role: "Junior Developer",
       company: "Dinas Komunikasi dan Informatika Makassar",
       period: "June - August 2025",
@@ -37,7 +44,7 @@ export const WorkExperience = () => {
     <section id="work" className="work-experience">
       <div className="title-container">
         <h1>
-          Work <span style={{ color: "#18dcb2" }}>Experiance</span>
+          Work <span className="accent">Experience</span>
         </h1>
         <p>My Journey</p>
       </div>

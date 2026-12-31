@@ -24,14 +24,14 @@ export const Hero = () => {
         <div className="title-container">
         <h1>
           Hi, I'm
-          M. Muhajirin<span style={{ color: "#26e6c6" }}> Chinsa</span> 
+          M. Muhajirin<span className="accent"> Chinsa</span> 
         </h1>
         <h3>Software Engineer</h3>
       </div>
         
-        <h className="hero-description">
+        <p className="hero-description">
          Developing modern, scalable, and responsive web solutions.
-        </h>
+        </p>
         
         <div className="hero-cta">
           {/* <a href={resume} download className="btn btn-primary">

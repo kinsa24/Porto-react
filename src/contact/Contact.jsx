@@ -8,6 +8,7 @@ import {
   FaInstagram,
   FaWhatsapp,
 } from "react-icons/fa";
+import { FaThreads } from "react-icons/fa6";
 
 export const Contact = () => {
   // State untuk form feedback
@@ -33,9 +34,9 @@ export const Contact = () => {
         }}
       >
         <h1>
-          Contact<span style={{ color: "#26e6c6" }}> Me</span>
+          Contact<span className="accent"> Me</span>
         </h1>
-        <span style={{ color: "var(--muted-color)", marginTop: "12px" }}>
+        <span className="contact-subtitle">
           Always open to cool projects and new opportunities. Got an idea or
           just want to say hi? Let’s talk.
         </span>
@@ -119,6 +120,17 @@ export const Contact = () => {
                 className="social-icon-btn"
               >
                 <FaInstagram />
+              </a>
+              {/* Threads — ganti href dengan link profil Threads kamu */}
+              <a
+                href="https://www.threads.com/@kinsaaaa_"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon-btn"
+                aria-label="Threads"
+                title="Threads"
+              >
+                <FaThreads />
               </a>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { RiThreadsLine } from "react-icons/ri";
 import "./social.css";
 
 export const Social = () => {
@@ -65,6 +66,18 @@ export const Social = () => {
   aria-label="View certificates"
 >
   <i className="ri-award-fill"></i>
+</a>
+
+{/* Threads — ganti href dengan link profil Threads kamu */}
+<a
+  href="https://www.threads.net/@username"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="social-link"
+  title="Threads"
+  aria-label="Visit Threads profile"
+>
+  <RiThreadsLine />
 </a>
 
     </div>

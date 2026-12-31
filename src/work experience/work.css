@@ -82,7 +82,7 @@
 
 .work-period {
   font-size: 0.9rem;
-  color: var(--title-color);
+  color: var(--muted-color);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -104,7 +104,7 @@
 }
 
 .work-item:hover .work-role {
-  color: var(--title-color);
+  color: var(--accent-color);
 }
 
 @media (max-width: 768px) {

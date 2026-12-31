@@ -13,7 +13,7 @@ export const About = () => {
     <section id="about" className="about-section">
       <div className="about-text" data-aos="fade-up">
         <h1>
-          About <span style={{ color: "#26e6c6", textAlign: "left" }}>Me</span>
+          About <span className="accent">Me</span>
         </h1>
         <p>
           As a web developer, i have gained hands-on experience through

@@ -24,7 +24,7 @@
 }
 
 .title-container h1 span {
-  color: var(--title-color);
+  color: var(--accent-color);
 }
 
 .title-container p {
@@ -51,7 +51,7 @@
 }
 
 .title-stack h3 span {
-  color: var(--title-color);
+  color: var(--accent-color);
 }
 
 /* ========== MARQUEE / CONTAINER ========== */
@@ -126,7 +126,7 @@
 }
 
 .skill-item:hover .title-icon {
-  color: var(--title-color);
+  color: var(--accent-color);
 }
 
 /* Light mode override: no dark shadows */
@@ -152,7 +152,11 @@
 
 @media (max-width: 576px) {
   .skills-section {
-    padding: 40px 20px 20px;
+    padding: 40px 16px 24px;
+  }
+
+  .title-container {
+    margin-bottom: 24px;
   }
 
   .title-container h1 {
