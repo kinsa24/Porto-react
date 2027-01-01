@@ -1,0 +1,25 @@
+.site-footer {
+  width: 100%;
+  background: var(--footer-bg);
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: rgba(243, 246, 250, 0.78);
+}
+
+@media screen and (max-width: 576px) {
+  .site-footer {
+    padding: 24px 16px;
+  }
+
+  .site-footer p {
+    font-size: 0.78rem;
+  }
+}

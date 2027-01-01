@@ -1,18 +1,23 @@
+import { FaMoon, FaSun } from "react-icons/fa";
 import { useTheme } from "../../context/ThemeContext";
+import { useLanguage } from "../../context/LanguageContext";
 import "./ThemeToggle.css";
 
 export const ThemeToggle = () => {
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
+  const { isDark, toggleTheme } = useTheme();
+  const { t } = useLanguage();
+
+  const label = isDark ? t.theme.toLight : t.theme.toDark;
 
   return (
     <button
+      type="button"
       className="theme-toggle-btn"
       onClick={toggleTheme}
-      title={`Switch to ${isDark ? "light" : "dark"} mode`}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      aria-label={label}
+      title={label}
     >
-      <span className="theme-toggle-icon">{isDark ? "🌙" : "☀️"}</span>
+      {isDark ? <FaSun /> : <FaMoon />}
     </button>
   );
 };

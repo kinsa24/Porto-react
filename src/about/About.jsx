@@ -1,37 +1,32 @@
 import "./about.css";
-// import AOS from "aos";
-// import { useEffect } from "react";
-import { AboutSvg as Image } from "./aboutsvg/AboutSvg";
+import photo from "../assets/kinsa.jpg";
+import { useLanguage } from "../context/LanguageContext";
 
 export const About = () => {
-  // useEffect(() => {
-  //   AOS.init({
-  //     duration: 3000,
-  //   });
-  // }, []);
+  const { t } = useLanguage();
+
   return (
     <section id="about" className="about-section">
-      <div className="about-text" data-aos="fade-up">
-        <h1>
-          About <span className="accent">Me</span>
-        </h1>
-        <p>
-          As a web developer, i have gained hands-on experience through
-          freelance projects and internships. Throughout my time in college, i
-          focused on overcoming early academic challenges, using that
-          determination to not only improve my grades but also to sharpen my
-          technical skills and evolve as a developer.
-        </p>
-        <p>
-          Specializing in front-end development, I have a strong interest in
-          crafting clean, responsive designs that prioritize user experience. I
-          also take the time to explore back-end technologies, broadening my
-          skills in preparation for eventually transitioning into a full-stack
-          developer role.
-        </p>
-      </div>
-      <div className="about-image-container" data-aos="fade-up">
-        <Image />
+      <div className="section-inner about-inner">
+        <div className="about-image-container" data-aos="fade-right">
+          <div className="about-photo-frame">
+            <img
+              src={photo}
+              alt="M. Muhajirin Chinsa"
+              className="about-photo"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="about-text" data-aos="fade-left">
+          <h2 className="section-heading">
+            {t.about.heading} <span className="accent">{t.about.accent}</span>
+          </h2>
+          {t.about.paragraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,46 +1,35 @@
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { useEffect } from "react";
 import "./hero.css";
 import { Social } from "./Social";
+import { useLanguage } from "../context/LanguageContext";
 
 export const Hero = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-    });
-  }, []);
+  const { t } = useLanguage();
 
   const handleGetInTouch = () => {
-    const contactSection = document.getElementById('contact');
+    const contactSection = document.getElementById("contact");
     if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
+      contactSection.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
     <section id="home" className="hero-section">
       <div className="hero-wrapper" data-aos="fade-up">
-        <div className="title-container">
-        <h1>
-          Hi, I'm
-          M. Muhajirin<span className="accent"> Chinsa</span> 
+        <span className="hero-badge">{t.hero.badge}</span>
+
+        <h1 className="hero-title">
+          {t.hero.titleLine1}
+          <span className="hero-name">{t.hero.titleName}</span>
         </h1>
-        <h3>Software Engineer</h3>
-      </div>
-        
-        <p className="hero-description">
-         Developing modern, scalable, and responsive web solutions.
-        </p>
-        
+
+        <p className="hero-description">{t.hero.description}</p>
+
         <div className="hero-cta">
-          {/* <a href={resume} download className="btn btn-primary">
-            Download CV
-          </a> */}
-          <button className="btn btn-secondary" onClick={handleGetInTouch} style={{justifyContent: "center"}}>
-            Contact
+          <button className="btn-contact" onClick={handleGetInTouch}>
+            {t.hero.contactBtn}
           </button>
         </div>
+
         <Social />
       </div>
     </section>

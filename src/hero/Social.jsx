@@ -1,85 +1,28 @@
-import { RiThreadsLine } from "react-icons/ri";
+import { FaFileAlt, FaAward } from "react-icons/fa";
 import "./social.css";
+import { useLanguage } from "../context/LanguageContext";
 
 export const Social = () => {
+  const { t } = useLanguage();
+
   return (
-    <div className="social-container">
-      {/* <a
-        href="https://www.linkedin.com/in/muhammad-muhajirin-chinsa-143b73344/"
-        target="_blank"
-        rel="noreferrer"
-        className="social-link"
-        title="LinkedIn"
-        aria-label="Visit LinkedIn profile"
+    <div className="hero-links">
+      <a
+        href="#"
+        className="hero-link-icon"
+        title={t.hero.cvTitle}
+        aria-label={t.hero.cvAria}
       >
-        <i className="ri-linkedin-box-fill"></i>
+        <FaFileAlt />
       </a>
-
       <a
-        href="https://github.com/kinsa24"
-        target="_blank"
-        rel="noreferrer"
-        className="social-link"
-        title="GitHub"
-        aria-label="Visit GitHub profile"
+        href="#"
+        className="hero-link-icon"
+        title={t.hero.certTitle}
+        aria-label={t.hero.certAria}
       >
-        <i className="ri-github-fill"></i>
+        <FaAward />
       </a>
-
-      <a
-        href="https://www.instagram.com/kinsaaaa_/"
-        target="_blank"
-        rel="noreferrer"
-        className="social-link"
-        title="Instagram"
-        aria-label="Visit Instagram profile"
-      >
-        <i className="ri-instagram-fill"></i>
-      </a>
-
-      <a
-        href="mailto:muhkinsa081924@gmail.com"
-        className="social-link"
-        title="Send Email"
-        aria-label="Send email"
-      >
-        <i className="ri-mail-line"></i>
-      </a> */}
-
-      <a
-  href="#" 
-  target="_blank"
-  rel="noopener noreferrer"
-  className="social-link"
-  title="View CV"
-  aria-label="View CV"
->
-<i className="ri-file-text-line"></i>
-</a>
-
-<a
-  href="#"
-  target="_blank"
-  rel="noreferrer"
-  className="social-link"
-  title="Certificates"
-  aria-label="View certificates"
->
-  <i className="ri-award-fill"></i>
-</a>
-
-{/* Threads — ganti href dengan link profil Threads kamu */}
-<a
-  href="https://www.threads.net/@username"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="social-link"
-  title="Threads"
-  aria-label="Visit Threads profile"
->
-  <RiThreadsLine />
-</a>
-
     </div>
   );
 };

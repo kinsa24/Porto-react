@@ -1,1 +1,32 @@
-/* Theme toggle styles moved to Navbar.css */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--card-color);
+  color: var(--accent-color);
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--on-accent);
+  transform: rotate(-12deg);
+}
+
+@media screen and (max-width: 950px) {
+  .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.88rem;
+  }
+}

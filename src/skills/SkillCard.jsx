@@ -1,66 +1,34 @@
-// import AOS from "aos";
-// import { useEffect } from "react";
-// import "./skills.css";
-
-// export const SkillCard = ({ skills, title, title2 = "" }) => {
-//   useEffect(() => {
-//     AOS.init({
-//       duration: 1000,
-//     });
-//   }, []);
-//   return (
-//     <div className="testing">
-//       <div className="title-stack" data-aos="fade-right">
-//         <h3>
-//           {title} <span style={{ color: "#26e6c6" }}>{title2}</span>
-//         </h3>
-//       </div>
-//       <div className="skills-container">
-//         {skills.map((skill) => (
-//           <div
-//             id="item"
-//             className={`skill-item`}
-//             key={skill.id}
-//             data-aos="fade-right"
-//           >
-//             <p className="title-icon">{skill.name}</p>
-//             <img src={skill.url} alt={skill.name} className="skills-logo" />
-//           </div>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// };
-
 import "./skills.css";
 import Marquee from "react-fast-marquee";
 
-export const SkillCard = ({ skills, title, title2 = "", marquee = false }) => {
+export const SkillCard = ({ skills, marquee = false }) => {
   const renderSkills = () =>
     skills.map((skill) => (
-      <div className="skill-item glass-card" key={skill.id} data-aos="fade-up">
-        <img src={skill.url} alt={skill.name} className="skills-logo" />
+      <div className="skill-item" key={skill.id}>
+        <span className="skill-logo-tile">
+          <img
+            src={skill.url}
+            alt={skill.name}
+            className="skills-logo"
+            loading="lazy"
+          />
+        </span>
         <p className="title-icon">{skill.name}</p>
       </div>
     ));
 
   return (
-    <div className="testing">
-      <div className="title-stack" data-aos="fade-right">
-        <h3>
-          {title} <span>{title2}</span>
-        </h3>
-      </div>
-
+    <div className="skills-box">
       {marquee ? (
         <div className="skills-marquee-wrapper">
           <Marquee
-            speed={28}
+            speed={26}
             gradient={false}
-            pauseOnHover={false}
+            pauseOnHover={true}
             pauseOnClick={false}
-            direction="left">
-            <div className="marquee-track">{renderSkills()}</div>
+            direction="left"
+          >
+            {renderSkills()}
           </Marquee>
         </div>
       ) : (

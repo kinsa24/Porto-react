@@ -1,21 +1,21 @@
 import { useEffect, useState } from "react";
-import { FaBars, FaTimes, FaMoon, FaSun } from "react-icons/fa";
+import { FaBars, FaTimes } from "react-icons/fa";
 import { Link } from "react-scroll";
 import "./Navbar.css";
-import Logo from "../assets/Otak.png";
-import { useTheme } from "../context/ThemeContext";
-
-const navLinks = [
-  { to: "home", label: "Home", offset: -50 },
-  { to: "about", label: "About", offset: -20 },
-  { to: "skills", label: "Skills", offset: -30 },
-  { to: "contact", label: "Contact", offset: 0 },
-];
+import { useLanguage } from "../context/LanguageContext";
+import { LanguageSwitcher } from "../components/LanguageSwitcher/LanguageSwitcher";
+import { ThemeToggle } from "../components/ThemeToggle/ThemeToggle";
 
 export const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
+  const { t } = useLanguage();
+
+  const navLinks = [
+    { to: "home", label: t.nav.home, offset: -70 },
+    { to: "about", label: t.nav.about, offset: -70 },
+    { to: "skills", label: t.nav.skills, offset: -70 },
+    { to: "contact", label: t.nav.contact, offset: -70 },
+  ];
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -36,7 +36,18 @@ export const Navbar = () => {
 
   return (
     <header>
-      <img src={Logo} alt="logo" className="logo" />
+      <Link
+        to="home"
+        smooth={true}
+        duration={700}
+        offset={-70}
+        className="logo"
+        onClick={closeMenu}
+        aria-label="Chinsa — back to top"
+      >
+        Chinsa<span>.</span>
+      </Link>
+
       <nav className={`navbar ${menuOpen ? "responsive_nav" : ""}`}>
         {navLinks.map((link) => (
           <Link
@@ -54,17 +65,10 @@ export const Navbar = () => {
           </Link>
         ))}
       </nav>
-      <div className="header-right">
-        <button
-          className="theme-toggle-nav-btn"
-          onClick={toggleTheme}
-          title={`Switch to ${isDark ? "light" : "dark"} mode`}
-          aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-        >
-          <span className="theme-toggle-nav-icon">
-            {isDark ? <FaMoon /> : <FaSun />}
-          </span>
-        </button>
+
+      <div className="header-actions">
+        <LanguageSwitcher />
+        <ThemeToggle />
         <button
           onClick={() => setMenuOpen((open) => !open)}
           className="nav-btn"

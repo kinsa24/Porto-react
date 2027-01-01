@@ -1,0 +1,131 @@
+/* ========== LANGUAGE SWITCHER ========== */
+.lang-switcher {
+  position: relative;
+  z-index: 300;
+}
+
+.lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--card-color);
+  color: var(--accent-color);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.lang-trigger:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--on-accent);
+}
+
+.lang-globe {
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.lang-code {
+  display: inline-block;
+  min-width: 1.2em;
+  text-align: center;
+}
+
+/* Dropdown */
+.lang-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 178px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(15, 31, 51, 0.16);
+  z-index: 310;
+  animation: langDropIn 0.16s ease-out;
+}
+
+@keyframes langDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-color);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.lang-option:hover {
+  background: var(--accent-soft);
+  color: var(--accent-color);
+}
+
+.lang-option.active {
+  background: var(--accent-soft);
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.lang-check {
+  font-size: 0.72rem;
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 950px) {
+  .lang-trigger {
+    height: 34px;
+    padding: 0 9px;
+  }
+
+  .lang-dropdown {
+    top: calc(100% + 8px);
+    right: -4px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .lang-code {
+    display: none;
+  }
+
+  .lang-trigger {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+}

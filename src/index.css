@@ -1,38 +1,84 @@
 * {
-  font-family: "Poppins", Arial, Helvetica;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 /* =========================================================
-   DESIGN TOKENS — DARK (default)
-   Palette: Teal + Slate
+   DESIGN TOKENS — LIGHT (navy palette)
    ========================================================= */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* === Layout === */
-  --headerheight: 3.5rem;
+  --headerheight: 4rem;
+  --section-max: 1080px;
+
+  /* === Accent / Brand (navy) === */
+  --accent-color: #1f3a5f;
+  --accent-rgb: 31, 58, 95;
+  --accent-hover: #2c4f7c;
+  --accent-soft: rgba(31, 58, 95, 0.08);
+  --accent-soft-hover: rgba(31, 58, 95, 0.14);
+  --on-accent: #ffffff;
+
+  /* === Backgrounds === */
+  --bg-color: #eef1f5;
+  --card-color: #ffffff;
+  --card-muted: #e3e8ef;
+  --nav-bg: rgba(238, 241, 245, 0.88);
+  --nav-mobile-bg: rgba(238, 241, 245, 0.98);
+  --navy-band: #1f3a5f;
+  --navy-band-deep: #162c47;
+  --footer-bg: #0f1f33;
+
+  /* === Text === */
+  --title-color: #16233a;
+  --subtitle-color: #1e293b;
+  --text-color: #3c4a5e;
+  --muted-color: #5d6d82;
+  --placeholder-color: #7c8a9c;
+  --on-navy: #f3f6fa;
+  --on-navy-muted: rgba(243, 246, 250, 0.78);
+
+  /* === Borders === */
+  --border-color: rgba(31, 58, 95, 0.12);
+  --border-subtle: rgba(31, 58, 95, 0.08);
+  --border-accent: rgba(31, 58, 95, 0.28);
+
+  /* === Shadows / Effects === */
+  --shadow-color: rgba(15, 31, 51, 0.12);
+  --shadow-soft: 0 12px 32px rgba(15, 31, 51, 0.08);
+  --photo-offset: #1f3a5f;
+
+  /* === Fonts === */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Poppins", Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   DESIGN TOKENS — DARK (Charcoal + Blue accent)
+   ========================================================= */
+[data-theme="dark"] {
+  color-scheme: dark;
 
   /* === Accent / Brand === */
-  --accent-color: #2dd4bf;
-  --accent-rgb: 45, 212, 191;
-  --accent-hover: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.12);
-  --accent-soft-hover: rgba(45, 212, 191, 0.2);
+  --accent-color: #60a5fa;
+  --accent-rgb: 96, 165, 250;
+  --accent-hover: #7db5fb;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --accent-soft-hover: rgba(96, 165, 250, 0.2);
   --on-accent: #0b1220;
 
   /* === Backgrounds === */
   --bg-color: #0f172a;
   --card-color: #1e293b;
-  --nav-bg: rgba(15, 23, 42, 0.92);
+  --card-muted: #263449;
+  --nav-bg: rgba(15, 23, 42, 0.88);
   --nav-mobile-bg: rgba(15, 23, 42, 0.98);
-  --form-bg: #1e293b;
-  --input-bg: #0f172a;
-  --input-bg-focus: #0b1222;
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --contact-section-bg: linear-gradient(180deg, #0f172a 0%, #131f38 100%);
+  --navy-band: #16263f;
+  --navy-band-deep: #0f1e33;
+  --footer-bg: #0a1120;
 
   /* === Text === */
   --title-color: #f1f5f9;
@@ -40,57 +86,23 @@
   --text-color: #cbd5e1;
   --muted-color: #94a3b8;
   --placeholder-color: #94a3b8;
+  --on-navy: #f1f5f9;
+  --on-navy-muted: rgba(241, 245, 249, 0.72);
 
   /* === Borders === */
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --border-accent: rgba(45, 212, 191, 0.25);
+  --border-color: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-accent: rgba(96, 165, 250, 0.35);
 
   /* === Shadows / Effects === */
   --shadow-color: rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --photo-offset: #60a5fa;
 }
 
-/* =========================================================
-   DESIGN TOKENS — LIGHT
-   ========================================================= */
-[data-theme="light"] {
-  color-scheme: light;
-
-  /* === Accent / Brand === */
-  --accent-color: #0f766e;
-  --accent-rgb: 15, 118, 110;
-  --accent-hover: #115e59;
-  --accent-soft: rgba(15, 118, 110, 0.1);
-  --accent-soft-hover: rgba(15, 118, 110, 0.16);
-  --on-accent: #ffffff;
-
-  /* === Backgrounds === */
-  --bg-color: #f8fafc;
-  --card-color: #ffffff;
-  --nav-bg: rgba(248, 250, 252, 0.92);
-  --nav-mobile-bg: rgba(248, 250, 252, 0.98);
-  --form-bg: #ffffff;
-  --input-bg: #f8fafc;
-  --input-bg-focus: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --contact-section-bg: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
-
-  /* === Text === */
-  --title-color: #0f172a;
-  --subtitle-color: #1e293b;
-  --text-color: #334155;
-  --muted-color: #475569;
-  --placeholder-color: #64748b;
-
-  /* === Borders === */
-  --border-color: rgba(15, 23, 42, 0.08);
-  --border-subtle: rgba(15, 23, 42, 0.1);
-  --glass-border: rgba(15, 23, 42, 0.08);
-  --border-accent: rgba(15, 118, 110, 0.25);
-
-  /* === Shadows / Effects === */
-  --shadow-color: rgba(15, 23, 42, 0.1);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--headerheight);
 }
 
 html,
@@ -99,16 +111,41 @@ body {
 }
 
 body {
+  font-family: var(--font-body);
   background: var(--bg-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.35s ease, color 0.35s ease;
 }
 
 .main_container {
   min-height: 100vh;
   background: var(--bg-color);
-  transition: background 0.4s ease;
+  transition: background 0.35s ease;
 }
 
-/* Accent text helper (replaces hardcoded hex colors) */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--title-color);
+  line-height: 1.25;
+}
+
+p {
+  font-family: var(--font-body);
+  color: var(--text-color);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+}
+
 .accent {
   color: var(--accent-color);
 }
@@ -118,46 +155,24 @@ body {
   outline-offset: 2px;
 }
 
-h1 {
-  color: var(--title-color);
-  font-size: 1.8rem;
-  font-weight: 600;
-  line-height: 1.25;
+/* Shared section helper */
+.section-inner {
+  width: 100%;
+  max-width: var(--section-max);
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-h3 {
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 700;
   color: var(--title-color);
-  font-size: 1.2rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-p {
-  color: var(--text-color);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.6;
-  margin-top: 15px;
-  margin-bottom: 15px;
+  letter-spacing: -0.01em;
 }
 
-@media screen and (min-width: 950px) {
-  h1 {
-    color: var(--title-color);
-    font-size: 2.8rem;
-    font-weight: 600;
-    text-align: left;
-  }
-  h3 {
-    color: var(--title-color);
-    font-size: 1.8rem;
-    font-weight: 600;
-    text-align: left;
-  }
-  p {
-    color: var(--text-color);
-    font-size: 1.2rem;
-    font-weight: 400;
-    margin-top: 20px;
-    text-align: left;
+@media screen and (max-width: 576px) {
+  .section-inner {
+    padding: 0 18px;
   }
 }
